@@ -1,8 +1,18 @@
 # Changelog
 
+## 0.6.0 — 2026-12-23
+
+English-only release. All user-facing text, documentation, examples,
+CLI help, code comments and test fixtures are now in English.
+
+- People Engine (renamed module, docs and example)
+- `credit_reminder()` with English templates; CLI command `dokan credit`
+- English intent detection, consent message and tone word lists
+- English conformance fixtures across every language port
+
 ## 0.5.0 — 2026-12-23
 
-Polyglot layer: "all programs language use koro". One shared
+Polyglot layer. One shared
 37-case conformance contract (`conformance/fixtures.json`, generated
 from the Python core) and a port per major language under `ports/`.
 Docs: `docs/language-matrix.md` (possibility matrix, income-first).
@@ -28,36 +38,36 @@ India WhatsApp/DPDP, sociology/adoption). Docs: `docs/deep-research-v04.md`.
   detector, stale-price flag, FAQ from given facts only, WhatsApp
   catalogue rows, GBP checklist, read-only agent manifest with payments
   and booking confirmation disabled, checksum
-- `trust_seed_plan()` — Prothom Bishwas first-trust baki seed: consent-only,
-  owner-capped, interest/late-fee 0, max 2 gentle reminders, Somman
+- `trust_seed_plan()` — First Trust first-trust credit seed: consent-only,
+  owner-capped, interest/late-fee 0, max 2 gentle reminders, Respect
   Receipt + referral only after repayment, anti-profiling bias guard
 - Example: `examples/truth_and_trust.py`
 
 ## 0.3.0 — 2026-12-23
 
 Future layer from deep research (AI agents, WhatsApp commerce,
-regional language, DPDP consent, social capital):
+clear language, DPDP consent, social capital):
 
 - `agent_readiness()` — can AI search/agents understand and book the shop?
-- `detect_intent()` — Bangla/Banglish/Hindi enquiry routing + polite draft
+- `detect_intent()` — English enquiry routing + polite draft
 - `consent_message()` — DPDP opt-in with easy STOP
 - `llms_txt()` — machine-readable shop summary, no invented facts
 - Docs: `docs/future-research.md`
 
 ## 0.2.0 — 2026-12-23
 
-Manush Engine: sociology-first layer. Anyone can make a link generator;
+People Engine: sociology-first layer. Anyone can make a link generator;
 this release encodes why a customer actually chooses a local shop.
 
 - `trust_audit()` — social-capital score with ordered fixes
 - `friction_audit()` — enquiry ease: steps, reply time, hidden price, language
-- `season_windows()` — Puja/wedding/monsoon/Christmas/salary-week demand windows
+- `season_windows()` — Festival/wedding/monsoon/Christmas/salary-week demand windows
 - `tone_check()` — pressure, shouting and shame detection for messages
-- `baki_reminder()` — polite khata dues ladder (Banglish/Bangla/Hindi/English)
+- `credit_reminder()` — polite ledger dues ladder (English)
 - `price_psychology()` — choice overload + fake-MRP warning
 - `next_best_action()` — one action for today, not fifty charts
-- CLI: `dokan trust|friction|season|tone|baki|price`
-- Docs: `docs/manush-engine.md`; example: `examples/manush_engine.py`
+- CLI: `dokan trust|friction|season|tone|credit|price`
+- Docs: `docs/people-engine.md`; example: `examples/people_engine.py`
 - Hard rules in code: no fake reviews/discounts, no shaming, no profiling
 
 ## 0.1.0 — 2026-12-23

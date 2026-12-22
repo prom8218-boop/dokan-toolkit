@@ -15,7 +15,7 @@ Priority is income/client use first, not collecting languages for show.
 | Priority | Language | Best use for dokan-toolkit / Sankar | Status | Product it unlocks |
 | --- | --- | --- | --- | --- |
 | 1 | **JavaScript** | Client websites, browser tools, altools.in widgets | ✅ Verified 37/37 (Node 24) | WhatsApp/UPI/GST tool live on a customer's website — sellable today |
-| 1 | **Python** (core) | AI/ML, automation, Jarvis, server scripts, audits | ✅ Verified (65 tests) | Truth/trust audits, lead tools, the full Manush Engine |
+| 1 | **Python** (core) | AI/ML, automation, Jarvis, server scripts, audits | ✅ Verified (65 tests) | Truth/trust audits, lead tools, the full People Engine |
 | 2 | **PHP** | WordPress/WooCommerce shop sites — most local-business sites | 🟡 Staged (no PHP here) | Drop-in WhatsApp button + UPI link for WordPress clients |
 | 2 | **TypeScript** | Bigger web apps, safer client code | ✅ Verified 37/37 (Node 24; `tsc` check not run) | Customer web-app work with typed, maintainable code |
 | 3 | **Kotlin** | Android app — customers live on Android | 🟡 Staged (no JDK/kotlinc) | "Dokan app" for shop owners: links, GST, tone check on phone |
@@ -31,7 +31,7 @@ Priority is income/client use first, not collecting languages for show.
 ## Honest limits
 
 - Ports cover the six contract functions only. The deeper layers
-  (Manush Engine audits, truth_pack, trust_seed) are Python-only for
+  (People Engine audits, truth_pack, trust_seed) are Python-only for
   now; porting them is future work, language by language, by demand.
 - Go/Rust/C/C++/PHP slugify uses a Latin accent-fold table (no full
   Unicode NFKD in their stdlib/offline deps) — documented per port.

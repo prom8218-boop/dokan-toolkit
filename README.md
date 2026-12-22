@@ -5,35 +5,36 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
 
 Free, zero-dependency Python helpers for small local businesses in India.
+All documentation, examples and messages are in English.
 
 Anyone can generate a WhatsApp link. A customer still chooses the shop
-they **trust**, in the season their family needs it, in their own
-language, without friction. So dokan-toolkit has two layers:
+they **trust**, in the season their family needs it, in clear
+English, without friction. So dokan-toolkit has two layers:
 
 1. **Truth + Trust (v0.4)** — `truth_pack()`: one dated, conflict-checked
    truth source feeding Google/WhatsApp/website/AI agents, with an
    unknowns list so AI says "ask the owner" instead of guessing price;
-   `trust_seed_plan()`: Prothom Bishwas, a consent-only first-trust baki
-   seed (interest-free, anti-profiling, Somman Receipt on repayment).
+   `trust_seed_plan()`: First Trust, a consent-only first-trust credit
+   seed (interest-free, anti-profiling, Respect Receipt on repayment).
    See [docs/deep-research-v04.md](docs/deep-research-v04.md).
-2. **Manush Engine** — sociology-first, explainable checks: trust audit,
-   enquiry friction, festival/salary seasons, polite baki (credit)
+2. **People Engine** — sociology-first, explainable checks: trust audit,
+   enquiry friction, festival/salary seasons, polite credit
    reminders, message tone, honest price psychology, and one
-   "ajke ki korbo?" next action. See [docs/manush-engine.md](docs/manush-engine.md).
+   "what should I do today?" next action. See [docs/people-engine.md](docs/people-engine.md).
 3. **Daily helpers** — the links and maths: WhatsApp/UPI, GST/EMI,
    Maps, SEO, LocalBusiness schema.
 
-*দোকান মানে shop. Made in West Bengal, useful anywhere in India.*
+*Free and open source. Made in India, useful anywhere.*
 
 ## What it does
 
-| Manush Engine | Use |
+| People Engine | Use |
 | --- | --- |
 | `trust_audit()` | How trustworthy the shop looks: name, photos, reviews, visible price, owner face |
 | `friction_audit()` | How hard it is to enquire/buy: steps, reply time, hidden price, language |
-| `season_windows()` | Puja, wedding, monsoon, Christmas travel, salary week — by business type |
+| `season_windows()` | Festival, wedding, monsoon, Christmas travel, salary week — by business type |
 | `tone_check()` | Pressure/shouting/shame detection for customer messages |
-| `baki_reminder()` | Polite khata dues ladder in Banglish/Bangla/Hindi/English |
+| `credit_reminder()` | Polite ledger dues ladder in English |
 | `price_psychology()` | Choice overload, charm vs round pricing, fake-MRP warning |
 | `next_best_action()` | Trust + friction + season -> ONE action for today |
 
@@ -71,8 +72,8 @@ PYTHONPATH=src python -m dokan_toolkit --help
 ```python
 from dokan_toolkit import gst_breakdown, upi_link, whatsapp_link
 
-whatsapp_link("+91 98765 43210", "Namaskar, room khali ache?")
-# 'https://wa.me/919876543210?text=Namaskar%2C%20room%20khali%20ache%3F'
+whatsapp_link("+91 98765 43210", "Hello, is a room available?")
+# 'https://wa.me/919876543210?text=Hello%2C%20is%20a%20room%20available%3F'
 
 upi_link("myshop@okhdfcbank", "My Shop", 499, "Invoice 12")
 # 'upi://pay?pa=myshop%40okhdfcbank&pn=My+Shop&am=499.00&cu=INR&tn=Invoice+12'
@@ -85,7 +86,7 @@ gst_breakdown(1180, 18, inclusive=True).as_dict()
 ## Quick start (command line)
 
 ```bash
-dokan whatsapp 9876543210 --message "Namaskar, room khali ache?"
+dokan whatsapp 9876543210 --message "Hello, is a room available?"
 dokan upi myshop@okhdfcbank --name "My Shop" --amount 499 --note "Invoice 12"
 dokan gst 1180 --rate 18 --inclusive
 dokan emi 100000 --rate 12 --months 12
@@ -95,8 +96,8 @@ dokan seo "Best Family Hotel in Digha Near Sea Beach" --description "..."
 dokan schema "Example Lodge" --type LodgingBusiness --phone 9876543210 --locality Digha
 dokan trust --photos 3 --reviews 6 --rating 4.6 --whatsapp --phone
 dokan season --type hotel
-dokan tone "Namaskar, dam ₹1,499 theke shuru. Dhonnobad!"
-dokan baki "Rahim Da" 1250 --days 45 --language bangla
+dokan tone "Hello, prices start at ₹1,499. Thank you!"
+dokan credit "Alex Smith" 1250 --days 45 --language english
 dokan price 499 999 1499
 ```
 
@@ -133,24 +134,25 @@ No third-party packages are needed to run the library or the tests.
 ## Contributing
 
 Issues and pull requests are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
-Good first contributions: a Bengali/Hindi README translation, more Indian
+Good first contributions: documentation improvements, more Indian
 address/state helpers, or invoice-total examples. Please keep the
 zero-dependency, offline, no-spam rules.
 
 ## Roadmap
 
-- [x] Manush Engine v0.2: trust, friction, seasons, tone, baki, price psychology
-- [x] Future layer v0.3: agent readiness, Bhasa intent, consent, llms.txt
-- [x] Truth + Trust v0.4: truth_pack conflict/stale/unknowns + trust_seed_plan (Prothom Bishwas)
+- [x] People Engine v0.2: trust, friction, seasons, tone, credit, price psychology
+- [x] Future layer v0.3: agent readiness, message intent, consent, llms.txt
+- [x] Truth + Trust v0.4: truth_pack conflict/stale/unknowns + trust_seed_plan (First Trust)
+- [x] English-only v0.6: all text, examples and fixtures in English
 - [x] Polyglot v0.5: JS/TS/Go/C/C++ verified 37/37; Rust/Java/Kotlin/C#/Swift/PHP/Ruby staged
-- [ ] Bhasa layer: community Bangla/Hindi/Banglish message templates, tone-checked
-- [ ] Para benchmarks: opt-in, anonymous aggregate scores only (off by default)
+- [ ] Message layer: English message templates, tone-checked
+- [ ] Neighbourhood benchmarks: opt-in, anonymous aggregate scores only (off by default)
 - [ ] Bring-your-own AI: optional local-LLM/own-key drafting, human-approved
 - [ ] Invoice line-item totals with mixed GST rates
-- [ ] Bengali and Hindi documentation
+- [ ] Full English documentation site
 - [ ] PyPI release once the API settles
 
-Full reasoning: [docs/manush-engine.md](docs/manush-engine.md).
+Full reasoning: [docs/people-engine.md](docs/people-engine.md).
 
 ## License
 

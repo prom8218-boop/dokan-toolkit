@@ -238,15 +238,14 @@ export function slugify(text) {
 
 const PRESSURE_WORDS = [
   "hurry", "last chance", "only today", "offer ends", "buy now",
-  "limited offer", "act fast", "jaldi", "taratari",
-  "ajkei", "shesh sujog", "miss korben na", "ekhuni kinun",
+  "limited offer", "act fast",
 ];
 const GREETINGS = [
-  "namaskar", "namaste", "hello", "hi", "assalamu", "salaam",
-  "good morning", "good evening", "dhonnobad", "thank",
+  "hello", "hi",
+  "good morning", "good evening", "thank", "welcome",
 ];
 const SHAME_WORDS = [
-  "shame", "lojja", "chor", "fraud", "police", "court", "threat", "baje lok",
+  "shame", "fraud", "police", "court", "threat",
 ];
 
 /**
@@ -289,7 +288,7 @@ export function toneCheck(message) {
   if (!GREETINGS.some((g) => low.includes(g))) {
     score -= 10;
     warnings.push("No greeting or thanks.");
-    suggestions.push("Start with Namaskar/Hello and end with Dhonnobad/Thank you.");
+    suggestions.push("Start with Hello and end with Thank you.");
   }
   if ([...text].length > 600) {
     score -= 10;
@@ -298,7 +297,7 @@ export function toneCheck(message) {
   }
   if (
     !text.includes("₹") &&
-    !["rs", "taka", "price", "dam"].some((w) => low.includes(w))
+    !["rs", "price", "rupees"].some((w) => low.includes(w))
   ) {
     suggestions.push("If this is an offer, add a clear starting price.");
   }

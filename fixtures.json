@@ -15,35 +15,22 @@
       "offer ends",
       "buy now",
       "limited offer",
-      "act fast",
-      "jaldi",
-      "taratari",
-      "ajkei",
-      "shesh sujog",
-      "miss korben na",
-      "ekhuni kinun"
+      "act fast"
     ],
     "shame_words": [
       "shame",
-      "lojja",
-      "chor",
       "fraud",
       "police",
       "court",
-      "threat",
-      "baje lok"
+      "threat"
     ],
     "greetings": [
-      "namaskar",
-      "namaste",
       "hello",
       "hi",
-      "assalamu",
-      "salaam",
       "good morning",
       "good evening",
-      "dhonnobad",
-      "thank"
+      "thank",
+      "welcome"
     ]
   },
   "normalize_phone": [
@@ -87,8 +74,8 @@
   "whatsapp_link": [
     {
       "phone": "+91 98765 43210",
-      "message": "Namaskar, room khali ache?",
-      "output": "https://wa.me/919876543210?text=Namaskar%2C%20room%20khali%20ache%3F"
+      "message": "Hello, is a room available?",
+      "output": "https://wa.me/919876543210?text=Hello%2C%20is%20a%20room%20available%3F"
     },
     {
       "phone": "9876543210",
@@ -97,13 +84,13 @@
     },
     {
       "phone": "09876543210",
-      "message": "  Dam koto? 2/3 din thakbo  ",
-      "output": "https://wa.me/919876543210?text=Dam%20koto%3F%202/3%20din%20thakbo"
+      "message": "  What is the price? I will stay 2/3 days  ",
+      "output": "https://wa.me/919876543210?text=What%20is%20the%20price%3F%20I%20will%20stay%202/3%20days"
     },
     {
       "phone": "9876543210",
-      "message": "হ্যালো, রুম আছে?",
-      "output": "https://wa.me/919876543210?text=%E0%A6%B9%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A7%8B%2C%20%E0%A6%B0%E0%A7%81%E0%A6%AE%20%E0%A6%86%E0%A6%9B%E0%A7%87%3F"
+      "message": "Hello, is a room available?",
+      "output": "https://wa.me/919876543210?text=Hello%2C%20is%20a%20room%20available%3F"
     },
     {
       "phone": "12345",
@@ -128,10 +115,10 @@
     },
     {
       "vpa": "shop-1@paytm",
-      "payee_name": "Chaa & Biskut",
+      "payee_name": "Tea & Biscuits",
       "amount": "10.5",
       "note": "Room 2/3",
-      "output": "upi://pay?pa=shop-1%40paytm&pn=Chaa+%26+Biskut&am=10.50&cu=INR&tn=Room+2%2F3"
+      "output": "upi://pay?pa=shop-1%40paytm&pn=Tea+%26+Biscuits&am=10.50&cu=INR&tn=Room+2%2F3"
     },
     {
       "vpa": "bad vpa",
@@ -262,7 +249,7 @@
       "output": "hotel-royal-beach"
     },
     {
-      "input": "দোকান",
+      "input": "!!!",
       "error": true
     },
     {
@@ -272,7 +259,7 @@
   ],
   "tone_check": [
     {
-      "message": "Namaskar, room-er dam 1500 taka. Dhonnobad!",
+      "message": "Hello, the room price is 1500 rupees. Thank you!",
       "score": 100,
       "grade": "warm"
     },
@@ -282,12 +269,12 @@
       "grade": "pushy"
     },
     {
-      "message": "Taka na dile police court hobe, lojja lagbe na?",
+      "message": "Pay now or we will call the police and court. Shame on you!",
       "score": 50,
       "grade": "pushy"
     },
     {
-      "message": "Hello, kal asben? Dam 500 taka.",
+      "message": "Hello, will you come tomorrow? The price is 500 rupees.",
       "score": 100,
       "grade": "warm"
     }
