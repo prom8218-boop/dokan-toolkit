@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dokan-toolkit"
+version = "0.1.0"
+description = "Free Python helpers for small local businesses in India: WhatsApp/UPI links, GST/EMI maths, Maps links, SEO checks and LocalBusiness schema."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Sankar Bar" }]
+keywords = ["india", "small-business", "whatsapp", "upi", "gst", "emi", "seo", "local-business"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Office/Business",
+    "Topic :: Utilities",
+]
+dependencies = []
+
+[project.scripts]
+dokan = "dokan_toolkit.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/prom8218-boop/dokan-toolkit"
+Issues = "https://github.com/prom8218-boop/dokan-toolkit/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
