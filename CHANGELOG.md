@@ -1,5 +1,24 @@
 # Changelog
 
+## [Unreleased]
+
+## 0.7.0 - 2026-12-23
+
+Closing tools, from a four-part missing-feature audit.
+
+- `quote_packet()` - priced quote with mixed GST, advance rounding,
+  WhatsApp-ready text and UPI advance link; blocked for unverified
+  items or stale prices
+- `ai_answer_audit()` - 10-question sheet and deterministic wrong-fact
+  / guessed-unknown detection from manually pasted AI answers
+- `review_reply()`, `google_review_link()`, `review_request_message()`
+  - honest review drafts with anti-gating guardrails
+- Offline black-and-gold demo at `docs/demo/index.html`
+- CI now covers install, CLI and verified language ports; PR template,
+  code of conduct, CODEOWNERS, editorconfig, dependabot and version
+  drift check added
+- English residue in Truth Pack FAQ removed
+
 ## 0.6.0 — 2026-12-23
 
 English-only release. All user-facing text, documentation, examples,
@@ -82,3 +101,5 @@ First public release.
 - schema.org `LocalBusiness` JSON-LD generator
 - `dokan` command-line interface covering every helper
 - Unit tests and GitHub Actions CI (Python 3.10–3.12)
+
+[Unreleased]: https://github.com/prom8218-boop/dokan-toolkit/compare/v0.7.0...HEAD

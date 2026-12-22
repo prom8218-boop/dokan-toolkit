@@ -4,12 +4,14 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
 
-Free, zero-dependency Python helpers for small local businesses in India.
+Free, zero-dependency helpers that help customers trust, enquire and buy from small local businesses in India.
+
+**Try it:** open [docs/demo/index.html](docs/demo/index.html) in a browser - offline, no sign-up.
 All documentation, examples and messages are in English.
 
 Anyone can generate a WhatsApp link. A customer still chooses the shop
 they **trust**, in the season their family needs it, in clear
-English, without friction. So dokan-toolkit has two layers:
+English, without friction. So dokan-toolkit has these layers:
 
 1. **Truth + Trust (v0.4)** — `truth_pack()`: one dated, conflict-checked
    truth source feeding Google/WhatsApp/website/AI agents, with an
@@ -21,7 +23,13 @@ English, without friction. So dokan-toolkit has two layers:
    enquiry friction, festival/salary seasons, polite credit
    reminders, message tone, honest price psychology, and one
    "what should I do today?" next action. See [docs/people-engine.md](docs/people-engine.md).
-3. **Daily helpers** — the links and maths: WhatsApp/UPI, GST/EMI,
+3. **Closing tools (v0.7)** - `quote_packet()` turns an enquiry into a
+   priced quote with advance UPI link; `ai_answer_audit()` proves what
+   AI answers wrong about the shop; `review_reply()` drafts honest
+   review replies. Demo: [docs/demo/index.html](docs/demo/index.html).
+4. **Future layer** - `agent_readiness()`, `detect_intent()`,
+   `consent_message()` and `llms_txt()` for AI-agent surfaces.
+5. **Daily helpers** — the links and maths: WhatsApp/UPI, GST/EMI,
    Maps, SEO, LocalBusiness schema.
 
 *Free and open source. Made in India, useful anywhere.*
@@ -37,6 +45,13 @@ English, without friction. So dokan-toolkit has two layers:
 | `credit_reminder()` | Polite ledger dues ladder in English |
 | `price_psychology()` | Choice overload, charm vs round pricing, fake-MRP warning |
 | `next_best_action()` | Trust + friction + season -> ONE action for today |
+
+| Closing tool | Use |
+| --- | --- |
+| `quote_packet()` | Priced quote, GST, advance, WhatsApp text, UPI link; blocked if item or price is unverified |
+| `ai_answer_audit()` | 10-question sheet plus wrong-fact and guessed-unknown detection from pasted AI answers |
+| `review_reply()` | Honest Google review reply draft, theme detection, move-offline guardrails |
+| `google_review_link()` | Review request link without incentives or gating |
 
 | Helper | Use |
 | --- | --- |
@@ -143,6 +158,7 @@ zero-dependency, offline, no-spam rules.
 - [x] People Engine v0.2: trust, friction, seasons, tone, credit, price psychology
 - [x] Future layer v0.3: agent readiness, message intent, consent, llms.txt
 - [x] Truth + Trust v0.4: truth_pack conflict/stale/unknowns + trust_seed_plan (First Trust)
+- [x] Closing tools v0.7: quote packet, AI answer audit, review replies, offline demo
 - [x] English-only v0.6: all text, examples and fixtures in English
 - [x] Polyglot v0.5: JS/TS/Go/C/C++ verified 37/37; Rust/Java/Kotlin/C#/Swift/PHP/Ruby staged
 - [ ] Message layer: English message templates, tone-checked
