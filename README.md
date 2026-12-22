@@ -10,11 +10,17 @@ Anyone can generate a WhatsApp link. A customer still chooses the shop
 they **trust**, in the season their family needs it, in their own
 language, without friction. So dokan-toolkit has two layers:
 
-1. **Manush Engine** — sociology-first, explainable checks: trust audit,
+1. **Truth + Trust (v0.4)** — `truth_pack()`: one dated, conflict-checked
+   truth source feeding Google/WhatsApp/website/AI agents, with an
+   unknowns list so AI says "ask the owner" instead of guessing price;
+   `trust_seed_plan()`: Prothom Bishwas, a consent-only first-trust baki
+   seed (interest-free, anti-profiling, Somman Receipt on repayment).
+   See [docs/deep-research-v04.md](docs/deep-research-v04.md).
+2. **Manush Engine** — sociology-first, explainable checks: trust audit,
    enquiry friction, festival/salary seasons, polite baki (credit)
    reminders, message tone, honest price psychology, and one
    "ajke ki korbo?" next action. See [docs/manush-engine.md](docs/manush-engine.md).
-2. **Daily helpers** — the links and maths: WhatsApp/UPI, GST/EMI,
+3. **Daily helpers** — the links and maths: WhatsApp/UPI, GST/EMI,
    Maps, SEO, LocalBusiness schema.
 
 *দোকান মানে shop. Made in West Bengal, useful anywhere in India.*
@@ -115,6 +121,8 @@ zero-dependency, offline, no-spam rules.
 ## Roadmap
 
 - [x] Manush Engine v0.2: trust, friction, seasons, tone, baki, price psychology
+- [x] Future layer v0.3: agent readiness, Bhasa intent, consent, llms.txt
+- [x] Truth + Trust v0.4: truth_pack conflict/stale/unknowns + trust_seed_plan (Prothom Bishwas)
 - [ ] Bhasa layer: community Bangla/Hindi/Banglish message templates, tone-checked
 - [ ] Para benchmarks: opt-in, anonymous aggregate scores only (off by default)
 - [ ] Bring-your-own AI: optional local-LLM/own-key drafting, human-approved

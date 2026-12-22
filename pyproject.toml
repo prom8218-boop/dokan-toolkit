@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "dokan-toolkit"
-version = "0.1.0"
-description = "Free Python helpers for small local businesses in India: WhatsApp/UPI links, GST/EMI maths, Maps links, SEO checks and LocalBusiness schema."
+version = "0.4.0"
+description = "Sociology-first free helpers for small local businesses in India: trust/friction audits, festival seasons, polite baki reminders, tone and price psychology, plus WhatsApp/UPI links and GST/EMI maths."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "Sankar Bar" }]
-keywords = ["india", "small-business", "whatsapp", "upi", "gst", "emi", "seo", "local-business"]
+keywords = ["india", "small-business", "sociology", "trust", "whatsapp", "upi", "gst", "local-business", "behavioural-economics"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
