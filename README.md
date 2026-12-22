@@ -4,13 +4,32 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
 
-Free, zero-dependency Python helpers for small local businesses in India —
-the small calculations and links a shop, hotel, salon or clinic needs every
-day, without a paid SaaS tool.
+Free, zero-dependency Python helpers for small local businesses in India.
+
+Anyone can generate a WhatsApp link. A customer still chooses the shop
+they **trust**, in the season their family needs it, in their own
+language, without friction. So dokan-toolkit has two layers:
+
+1. **Manush Engine** — sociology-first, explainable checks: trust audit,
+   enquiry friction, festival/salary seasons, polite baki (credit)
+   reminders, message tone, honest price psychology, and one
+   "ajke ki korbo?" next action. See [docs/manush-engine.md](docs/manush-engine.md).
+2. **Daily helpers** — the links and maths: WhatsApp/UPI, GST/EMI,
+   Maps, SEO, LocalBusiness schema.
 
 *দোকান মানে shop. Made in West Bengal, useful anywhere in India.*
 
 ## What it does
+
+| Manush Engine | Use |
+| --- | --- |
+| `trust_audit()` | How trustworthy the shop looks: name, photos, reviews, visible price, owner face |
+| `friction_audit()` | How hard it is to enquire/buy: steps, reply time, hidden price, language |
+| `season_windows()` | Puja, wedding, monsoon, Christmas travel, salary week — by business type |
+| `tone_check()` | Pressure/shouting/shame detection for customer messages |
+| `baki_reminder()` | Polite khata dues ladder in Banglish/Bangla/Hindi/English |
+| `price_psychology()` | Choice overload, charm vs round pricing, fake-MRP warning |
+| `next_best_action()` | Trust + friction + season -> ONE action for today |
 
 | Helper | Use |
 | --- | --- |
@@ -68,6 +87,11 @@ dokan maps "Example Lodge, Digha" --directions --mode two-wheeler
 dokan slug "Best Hotel in Digha! 2026"
 dokan seo "Best Family Hotel in Digha Near Sea Beach" --description "..."
 dokan schema "Example Lodge" --type LodgingBusiness --phone 9876543210 --locality Digha
+dokan trust --photos 3 --reviews 6 --rating 4.6 --whatsapp --phone
+dokan season --type hotel
+dokan tone "Namaskar, dam ₹1,499 theke shuru. Dhonnobad!"
+dokan baki "Rahim Da" 1250 --days 45 --language bangla
+dokan price 499 999 1499
 ```
 
 See [`examples/`](examples/) for a small end-to-end script and
@@ -90,10 +114,15 @@ zero-dependency, offline, no-spam rules.
 
 ## Roadmap
 
+- [x] Manush Engine v0.2: trust, friction, seasons, tone, baki, price psychology
+- [ ] Bhasa layer: community Bangla/Hindi/Banglish message templates, tone-checked
+- [ ] Para benchmarks: opt-in, anonymous aggregate scores only (off by default)
+- [ ] Bring-your-own AI: optional local-LLM/own-key drafting, human-approved
 - [ ] Invoice line-item totals with mixed GST rates
 - [ ] Bengali and Hindi documentation
-- [ ] QR-code *text* payload helpers (rendering stays with the caller)
 - [ ] PyPI release once the API settles
+
+Full reasoning: [docs/manush-engine.md](docs/manush-engine.md).
 
 ## License
 
