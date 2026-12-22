@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.5.0 — 2026-12-23
+
+Polyglot layer: "all programs language use koro". One shared
+37-case conformance contract (`conformance/fixtures.json`, generated
+from the Python core) and a port per major language under `ports/`.
+Docs: `docs/language-matrix.md` (possibility matrix, income-first).
+
+- Verified 37/37 on real toolchains: JavaScript + TypeScript
+  (Node 24), Go (1.27, vet clean), C + C++ (gcc/g++ 13,
+  -Wall -Wextra -Werror, ASan/UBSan clean)
+- Staged, honestly labelled not-verified (no toolchain here):
+  Rust, Java, Kotlin, C#/.NET, Swift, PHP, Ruby — each with example,
+  conformance test and exact future verify command
+- Contract catch during integration: UPI `*` is percent-encoded
+  (`%2A`) by the Python core; fixture rule corrected, a `*` case
+  added (36 -> 37 cases), every port fixed and re-verified
+- Python core unchanged except version; 65 tests pass
+
 ## 0.4.0 — 2026-12-23
 
 Truth + Trust, from 3-agent deep research (global AI commerce,

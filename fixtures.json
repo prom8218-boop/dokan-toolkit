@@ -1,0 +1,295 @@
+{
+  "version": "1.0",
+  "description": "Shared conformance fixtures for every dokan-toolkit language port. Generated from the Python core (source of truth). A port passes only if it matches every case exactly, including error cases.",
+  "encoding_rules": {
+    "whatsapp_link": "https://wa.me/91<10-digit>; message trimmed; if non-empty append ?text= + percent-encode UTF-8 with unreserved A-Za-z0-9_.-~ and '/' left as-is (Python urllib.parse.quote default), space = %20 (never +).",
+    "upi_link": "upi://pay?pa=&pn=[&am=<2dp>&cu=INR][&tn=] in that order; values form-encoded: space = +, unreserved A-Za-z0-9_.-~, everything else %XX uppercase hex UTF-8 (Python urlencode/quote_plus). Amount >0, max 2 decimal places, formatted 2dp.",
+    "gst_breakdown": "Money is decimal, ROUND_HALF_UP to paise (2dp). Exclusive: base=round(amount), gst=round(base*rate/100), total=base+gst. Inclusive: total=round(amount), base=round(total*100/(100+rate)), gst=total-base. cgst=round_half_up(gst/2), sgst=gst-cgst. Outputs are 2dp strings.",
+    "slugify": "Unicode NFKD, drop non-ASCII, lowercase, replace each run of non [a-z0-9] with one '-', trim '-'. Empty result = error.",
+    "normalize_phone": "Strip all non-digits; 12 digits starting 91 -> drop 91; 11 digits starting 0 -> drop 0; must be 10 digits starting 6/7/8/9 else error.",
+    "tone_check": "Score starts 100. Caps: >40% of letters uppercase and >12 letters -> -25. '!' count >2 -> -15. Each pressure word present (substring, lowercase) -12, cap -30. Any shame word -> -40. No greeting word -> -10. Length >600 chars -> -10. Floor 0. Grade: >=80 warm, >=55 okay, >=30 pushy, else harmful. Ports must match score+grade; warning text may be localised.",
+    "pressure_words": [
+      "hurry",
+      "last chance",
+      "only today",
+      "offer ends",
+      "buy now",
+      "limited offer",
+      "act fast",
+      "jaldi",
+      "taratari",
+      "ajkei",
+      "shesh sujog",
+      "miss korben na",
+      "ekhuni kinun"
+    ],
+    "shame_words": [
+      "shame",
+      "lojja",
+      "chor",
+      "fraud",
+      "police",
+      "court",
+      "threat",
+      "baje lok"
+    ],
+    "greetings": [
+      "namaskar",
+      "namaste",
+      "hello",
+      "hi",
+      "assalamu",
+      "salaam",
+      "good morning",
+      "good evening",
+      "dhonnobad",
+      "thank"
+    ]
+  },
+  "normalize_phone": [
+    {
+      "input": "98765 43210",
+      "output": "9876543210"
+    },
+    {
+      "input": "+91-98765-43210",
+      "output": "9876543210"
+    },
+    {
+      "input": "09876543210",
+      "output": "9876543210"
+    },
+    {
+      "input": "919876543210",
+      "output": "9876543210"
+    },
+    {
+      "input": "6123456789",
+      "output": "6123456789"
+    },
+    {
+      "input": "5876543210",
+      "error": true
+    },
+    {
+      "input": "987654321",
+      "error": true
+    },
+    {
+      "input": "12345",
+      "error": true
+    },
+    {
+      "input": "",
+      "error": true
+    }
+  ],
+  "whatsapp_link": [
+    {
+      "phone": "+91 98765 43210",
+      "message": "Namaskar, room khali ache?",
+      "output": "https://wa.me/919876543210?text=Namaskar%2C%20room%20khali%20ache%3F"
+    },
+    {
+      "phone": "9876543210",
+      "message": "",
+      "output": "https://wa.me/919876543210"
+    },
+    {
+      "phone": "09876543210",
+      "message": "  Dam koto? 2/3 din thakbo  ",
+      "output": "https://wa.me/919876543210?text=Dam%20koto%3F%202/3%20din%20thakbo"
+    },
+    {
+      "phone": "9876543210",
+      "message": "হ্যালো, রুম আছে?",
+      "output": "https://wa.me/919876543210?text=%E0%A6%B9%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A7%8B%2C%20%E0%A6%B0%E0%A7%81%E0%A6%AE%20%E0%A6%86%E0%A6%9B%E0%A7%87%3F"
+    },
+    {
+      "phone": "12345",
+      "message": "hi",
+      "error": true
+    }
+  ],
+  "upi_link": [
+    {
+      "vpa": "myshop@okhdfcbank",
+      "payee_name": "My Shop",
+      "amount": "499",
+      "note": "Invoice 12",
+      "output": "upi://pay?pa=myshop%40okhdfcbank&pn=My+Shop&am=499.00&cu=INR&tn=Invoice+12"
+    },
+    {
+      "vpa": "digha.lodge@okaxis",
+      "payee_name": "Digha Lodge",
+      "amount": null,
+      "note": "",
+      "output": "upi://pay?pa=digha.lodge%40okaxis&pn=Digha+Lodge"
+    },
+    {
+      "vpa": "shop-1@paytm",
+      "payee_name": "Chaa & Biskut",
+      "amount": "10.5",
+      "note": "Room 2/3",
+      "output": "upi://pay?pa=shop-1%40paytm&pn=Chaa+%26+Biskut&am=10.50&cu=INR&tn=Room+2%2F3"
+    },
+    {
+      "vpa": "bad vpa",
+      "payee_name": "Shop",
+      "amount": "10",
+      "note": "",
+      "error": true
+    },
+    {
+      "vpa": "myshop@okhdfcbank",
+      "payee_name": "My Shop",
+      "amount": "10.555",
+      "note": "",
+      "error": true
+    },
+    {
+      "vpa": "myshop@okhdfcbank",
+      "payee_name": "",
+      "amount": "10",
+      "note": "",
+      "error": true
+    },
+    {
+      "vpa": "myshop@okhdfcbank",
+      "payee_name": "A*B Shop",
+      "amount": "10",
+      "note": "2*3",
+      "output": "upi://pay?pa=myshop%40okhdfcbank&pn=A%2AB+Shop&am=10.00&cu=INR&tn=2%2A3"
+    }
+  ],
+  "gst_breakdown": [
+    {
+      "amount": "1000",
+      "rate_percent": "18",
+      "inclusive": false,
+      "output": {
+        "base_amount": "1000.00",
+        "gst_amount": "180.00",
+        "total_amount": "1180.00",
+        "cgst": "90.00",
+        "sgst": "90.00"
+      }
+    },
+    {
+      "amount": "1180",
+      "rate_percent": "18",
+      "inclusive": true,
+      "output": {
+        "base_amount": "1000.00",
+        "gst_amount": "180.00",
+        "total_amount": "1180.00",
+        "cgst": "90.00",
+        "sgst": "90.00"
+      }
+    },
+    {
+      "amount": "499",
+      "rate_percent": "5",
+      "inclusive": false,
+      "output": {
+        "base_amount": "499.00",
+        "gst_amount": "24.95",
+        "total_amount": "523.95",
+        "cgst": "12.48",
+        "sgst": "12.47"
+      }
+    },
+    {
+      "amount": "999",
+      "rate_percent": "12",
+      "inclusive": true,
+      "output": {
+        "base_amount": "891.96",
+        "gst_amount": "107.04",
+        "total_amount": "999.00",
+        "cgst": "53.52",
+        "sgst": "53.52"
+      }
+    },
+    {
+      "amount": "0.01",
+      "rate_percent": "18",
+      "inclusive": false,
+      "output": {
+        "base_amount": "0.01",
+        "gst_amount": "0.00",
+        "total_amount": "0.01",
+        "cgst": "0.00",
+        "sgst": "0.00"
+      }
+    },
+    {
+      "amount": "1234.56",
+      "rate_percent": "28",
+      "inclusive": true,
+      "output": {
+        "base_amount": "964.50",
+        "gst_amount": "270.06",
+        "total_amount": "1234.56",
+        "cgst": "135.03",
+        "sgst": "135.03"
+      }
+    },
+    {
+      "amount": "100",
+      "rate_percent": "0",
+      "inclusive": false,
+      "output": {
+        "base_amount": "100.00",
+        "gst_amount": "0.00",
+        "total_amount": "100.00",
+        "cgst": "0.00",
+        "sgst": "0.00"
+      }
+    }
+  ],
+  "slugify": [
+    {
+      "input": "Digha Lodge — Sea Facing Room!",
+      "output": "digha-lodge-sea-facing-room"
+    },
+    {
+      "input": "Café Münchën Special",
+      "output": "cafe-munchen-special"
+    },
+    {
+      "input": "  Hotel   Royal   Beach  ",
+      "output": "hotel-royal-beach"
+    },
+    {
+      "input": "দোকান",
+      "error": true
+    },
+    {
+      "input": "Room 101 & 102",
+      "output": "room-101-102"
+    }
+  ],
+  "tone_check": [
+    {
+      "message": "Namaskar, room-er dam 1500 taka. Dhonnobad!",
+      "score": 100,
+      "grade": "warm"
+    },
+    {
+      "message": "HURRY!!! Last chance, buy now, offer ends today!!!",
+      "score": 45,
+      "grade": "pushy"
+    },
+    {
+      "message": "Taka na dile police court hobe, lojja lagbe na?",
+      "score": 50,
+      "grade": "pushy"
+    },
+    {
+      "message": "Hello, kal asben? Dam 500 taka.",
+      "score": 100,
+      "grade": "warm"
+    }
+  ]
+}

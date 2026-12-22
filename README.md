@@ -103,6 +103,25 @@ dokan price 499 999 1499
 See [`examples/`](examples/) for a small end-to-end script and
 [`docs/usage.md`](docs/usage.md) for notes on each helper.
 
+## All programming languages (v0.5 polyglot layer)
+
+The same six helpers — phone normalise, WhatsApp link, UPI link,
+GST breakdown, slugify, tone check — in every major language, judged
+by one shared 37-case contract
+([`conformance/fixtures.json`](conformance/fixtures.json)) so no port
+can drift from the Python core.
+
+- **Verified 37/37 on a real toolchain:** Python, JavaScript,
+  TypeScript, Go, C, C++
+- **Staged (code + test written, toolchain not on this machine,
+  never run yet):** Rust, Java, Kotlin, C#/.NET, Swift, PHP, Ruby
+
+What each language is *for* — website widget, Android app, Windows
+software, WordPress shops, fast native tool — is in
+[`docs/language-matrix.md`](docs/language-matrix.md), ordered by
+client/income use first. Ports live in [`ports/`](ports/), each with
+its own README, example and conformance test.
+
 ## Development
 
 ```bash
@@ -123,6 +142,7 @@ zero-dependency, offline, no-spam rules.
 - [x] Manush Engine v0.2: trust, friction, seasons, tone, baki, price psychology
 - [x] Future layer v0.3: agent readiness, Bhasa intent, consent, llms.txt
 - [x] Truth + Trust v0.4: truth_pack conflict/stale/unknowns + trust_seed_plan (Prothom Bishwas)
+- [x] Polyglot v0.5: JS/TS/Go/C/C++ verified 37/37; Rust/Java/Kotlin/C#/Swift/PHP/Ruby staged
 - [ ] Bhasa layer: community Bangla/Hindi/Banglish message templates, tone-checked
 - [ ] Para benchmarks: opt-in, anonymous aggregate scores only (off by default)
 - [ ] Bring-your-own AI: optional local-LLM/own-key drafting, human-approved
