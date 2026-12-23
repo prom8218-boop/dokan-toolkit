@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "dokan-toolkit"
-version = "0.4.0"
-description = "Sociology-first free helpers for small local businesses in India: trust/friction audits, festival seasons, polite baki reminders, tone and price psychology, plus WhatsApp/UPI links and GST/EMI maths."
+version = "0.7.0"
+description = "Sociology-first free helpers for small local businesses in India: trust/friction audits, festival seasons, polite credit reminders, tone and price psychology, plus WhatsApp/UPI links and GST/EMI maths."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }

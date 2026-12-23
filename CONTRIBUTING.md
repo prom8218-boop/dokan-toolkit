@@ -32,6 +32,6 @@ PYTHONPATH=src python -m unittest discover -s tests -v
 
 ## Good first issues
 
-- Translate the README into Bengali or Hindi.
+- Add a scoped example for a salon, clinic or restaurant.
 - Add examples for a salon, clinic, or restaurant.
 - Improve validation messages so a non-programmer can understand them.
