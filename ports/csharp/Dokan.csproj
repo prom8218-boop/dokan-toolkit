@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- dokan-toolkit C# port (STAGED, see README.md).
+       Plain console app, .NET 8, standard library only.
+       No PackageReference items: restore needs nothing beyond the SDK. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>DokanToolkit</RootNamespace>
+    <AssemblyName>DokanExample</AssemblyName>
+  </PropertyGroup>
+
+</Project>
