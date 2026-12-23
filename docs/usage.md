@@ -1,0 +1,48 @@
+# Usage notes
+
+## Phone numbers
+
+`normalize_indian_phone` accepts `98765 43210`, `+91-98765-43210`,
+`09876543210` and `919876543210`, and returns the bare 10 digits. Landlines
+and non-Indian numbers raise `ValueError` on purpose: a WhatsApp button
+pointing at a landline is a broken button.
+
+## WhatsApp links
+
+`whatsapp_link(phone, message)` builds a click-to-chat link. Put it behind
+a website button or encode it in a QR code for the counter. The customer
+starts the chat, so this is not bulk messaging and needs no WhatsApp
+Business API account.
+
+## UPI links
+
+`upi_link(vpa, payee_name, amount, note)` builds a `upi://pay` deep link.
+On a phone it opens the customer's UPI app with the payee and amount
+filled in; the customer still enters their PIN. Always show the payee name
+next to the link/QR so customers can verify before paying.
+
+## GST
+
+`gst_breakdown(amount, rate, inclusive=False)` treats the amount as the
+base price. With `inclusive=True` it treats the amount as the final shelf
+price and works backwards. CGST/SGST are the intra-state halves and always
+add up to the total GST, including odd-paise cases. For inter-state sales
+the whole `gst_amount` is IGST.
+
+## EMI
+
+`emi_summary(principal, annual_rate_percent, months)` uses the standard
+reducing-balance formula. It is an estimate for quoting instalments, not a
+loan offer; banks may add processing fees and rounding differences.
+
+## Maps, slugs and SEO checks
+
+Maps links use Google's documented `api=1` URL format and need no API key.
+`seo_check` only flags title/meta lengths that search engines commonly
+truncate — it cannot promise rankings.
+
+## LocalBusiness schema
+
+`local_business_json_ld(...)` returns a dict; `json.dumps` it inside a
+`<script type="application/ld+json">` tag. Only fields you pass are
+included, so the markup never invents an address, phone number or hours.
