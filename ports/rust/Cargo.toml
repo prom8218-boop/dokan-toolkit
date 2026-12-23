@@ -1,0 +1,12 @@
+[package]
+name = "dokan-toolkit"
+version = "0.7.0"
+edition = "2021"
+license = "MIT"
+description = "Offline, ethical helpers for Indian small businesses: phone normalisation, WhatsApp/UPI link builders, GST breakdown, slugify and a message tone check."
+
+[lib]
+name = "dokan_toolkit"
+path = "src/lib.rs"
+
+[dependencies]
