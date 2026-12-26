@@ -146,6 +146,26 @@ PYTHONPATH=src python -m unittest discover -s tests -v
 
 No third-party packages are needed to run the library or the tests.
 
+## Project status and maintainer
+
+dokan-toolkit is an early-stage, actively maintained MIT project by
+Sankar Bar ([@prom8218-boop](https://github.com/prom8218-boop)), built for
+small local businesses in India that need trustworthy, low-cost digital
+helpers without accounts, tracking or paid APIs.
+
+Current evidence, stated plainly:
+
+- Public repository with CI, an offline demo, examples and documentation.
+- 81 Python unit tests passing locally; CI runs the test suite on
+  Python 3.10-3.13.
+- A shared 37-case conformance contract for language ports.
+- No claim of large-scale adoption yet: real-user feedback and packaging
+  are the next milestones, alongside the roadmap below.
+
+If you use dokan-toolkit in a shop, hotel, clinic or client project,
+please open an issue describing the use case. Honest usage reports help
+prioritise fixes and documentation.
+
 ## Contributing
 
 Issues and pull requests are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
