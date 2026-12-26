@@ -64,3 +64,22 @@ print(invoice.grand_total)
 Rates above are illustrative. This helper does arithmetic only; confirm the
 correct GST rate and place of supply for your business before invoicing.
 See `examples/invoice_totals.py`.
+
+
+### Worked example: salon invoice
+
+A salon bill with two services at different illustrative GST rates:
+
+```python
+from dokan_toolkit import invoice_totals
+
+invoice = invoice_totals([
+    {"name": "Haircut", "quantity": 1, "unit_price": 600,
+     "gst_rate_percent": 18},
+    {"name": "Facial", "quantity": 1, "unit_price": 1200,
+     "gst_rate_percent": 5},
+])
+print(invoice.grand_total)  # 1968.00
+```
+
+The arithmetic is 600 plus 18 percent GST (108) for the haircut, and 1200 plus 5 percent GST (60) for the facial, giving a grand total of 1968.00. Rates are illustrative only; confirm the correct GST rate and place of supply for your business before invoicing.
