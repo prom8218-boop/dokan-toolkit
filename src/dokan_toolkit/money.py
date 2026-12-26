@@ -116,3 +116,75 @@ def emi_summary(
         total_payment=total,
         total_interest=total - _round(principal),
     )
+
+
+@dataclass(frozen=True)
+class InvoiceLine:
+    name: str
+    quantity: Decimal
+    unit_price: Decimal
+    gst_rate_percent: Decimal
+    base_amount: Decimal
+    gst_amount: Decimal
+    total_amount: Decimal
+
+    def as_dict(self) -> dict[str, str]:
+        return {key: str(value) for key, value in asdict(self).items()}
+
+
+@dataclass(frozen=True)
+class InvoiceTotals:
+    lines: tuple[InvoiceLine, ...]
+    subtotal: Decimal
+    gst_total: Decimal
+    cgst: Decimal
+    sgst: Decimal
+    igst: Decimal
+    grand_total: Decimal
+    inter_state: bool
+
+    def as_dict(self) -> dict:
+        return {
+            "lines": [line.as_dict() for line in self.lines],
+            "subtotal": str(self.subtotal), "gst_total": str(self.gst_total),
+            "cgst": str(self.cgst), "sgst": str(self.sgst),
+            "igst": str(self.igst), "grand_total": str(self.grand_total),
+            "inter_state": self.inter_state,
+        }
+
+
+def invoice_totals(items, *, inter_state: bool = False) -> InvoiceTotals:
+    """Total invoice lines that may carry different GST rates.
+
+    Each item is a mapping with ``name``, ``quantity``, ``unit_price`` and
+    ``gst_rate_percent`` (default 18). Set ``price_inclusive_gst=True`` on a
+    line when its unit price already contains GST. Intra-state GST is split
+    into CGST/SGST; inter-state GST is reported as IGST. This is arithmetic
+    only, not tax advice: the seller must confirm the correct rate and place
+    of supply for each item.
+    """
+    if not items:
+        raise ValueError("items must not be empty")
+    lines = []
+    for item in items:
+        name = str(item.get("name", "")).strip()
+        if not name:
+            raise ValueError("each item needs a name")
+        qty = _decimal(item.get("quantity", 1), "quantity")
+        price = _decimal(item.get("unit_price"), "unit_price")
+        rate = _decimal(item.get("gst_rate_percent", 18), "gst_rate_percent")
+        if qty <= 0 or price < 0:
+            raise ValueError("quantity must be positive and unit_price must not be negative")
+        split = gst_breakdown(qty * price, rate,
+                              inclusive=bool(item.get("price_inclusive_gst", False)))
+        lines.append(InvoiceLine(name, qty, _round(price), rate,
+                                 split.base_amount, split.gst_amount,
+                                 split.total_amount))
+    subtotal = sum((line.base_amount for line in lines), Decimal("0.00"))
+    gst = sum((line.gst_amount for line in lines), Decimal("0.00"))
+    if inter_state:
+        cgst = sgst = Decimal("0.00"); igst = gst
+    else:
+        cgst = _round(gst / 2); sgst = gst - cgst; igst = Decimal("0.00")
+    return InvoiceTotals(tuple(lines), subtotal, gst, cgst, sgst, igst,
+                         subtotal + gst, inter_state)

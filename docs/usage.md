@@ -46,3 +46,21 @@ truncate — it cannot promise rankings.
 `local_business_json_ld(...)` returns a dict; `json.dumps` it inside a
 `<script type="application/ld+json">` tag. Only fields you pass are
 included, so the markup never invents an address, phone number or hours.
+
+## Invoice totals (mixed GST rates)
+
+```python
+from dokan_toolkit import invoice_totals
+
+invoice = invoice_totals([
+    {"name": "Double room", "quantity": 2, "unit_price": 1499,
+     "gst_rate_percent": 12},
+    {"name": "Breakfast", "quantity": 2, "unit_price": 250,
+     "gst_rate_percent": 5},
+])  # inter_state=True reports IGST instead of CGST/SGST
+print(invoice.grand_total)
+```
+
+Rates above are illustrative. This helper does arithmetic only; confirm the
+correct GST rate and place of supply for your business before invoicing.
+See `examples/invoice_totals.py`.

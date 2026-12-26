@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+## 0.8.0 - 2026-12-26
+
+- `invoice_totals()` - mixed-GST invoice line totals with CGST/SGST or IGST,
+  inclusive-price lines, worked hotel example and tests (arithmetic only,
+  not tax advice)
+- `TokenBucketLimiter` - free local rate limiting for enquiry forms
+- README: project status/maintainer evidence and altools.in live-tools link
+
 ## 0.7.0 - 2026-12-23
 
 Closing tools, from a four-part missing-feature audit.
@@ -102,4 +110,4 @@ First public release.
 - `dokan` command-line interface covering every helper
 - Unit tests and GitHub Actions CI (Python 3.10–3.12)
 
-[Unreleased]: https://github.com/prom8218-boop/dokan-toolkit/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/prom8218-boop/dokan-toolkit/compare/v0.8.0...HEAD

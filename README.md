@@ -6,7 +6,7 @@
 
 Free, zero-dependency helpers that help customers trust, enquire and buy from small local businesses in India.
 
-**Try it:** open [docs/demo/index.html](docs/demo/index.html) in a browser - offline, no sign-up.
+**Try it:** open [docs/demo/index.html](docs/demo/index.html) in a browser - offline, no sign-up. Live tools using the same ideas: [altools.in/tools](https://altools.in/tools).
 All documentation, examples and messages are in English.
 
 Anyone can generate a WhatsApp link. A customer still chooses the shop
@@ -58,6 +58,7 @@ English, without friction. So dokan-toolkit has these layers:
 | `whatsapp_link()` | `wa.me` click-to-chat link with a prefilled message for a website button or QR standee |
 | `upi_link()` | `upi://pay` payment link for an invoice or website |
 | `gst_breakdown()` | Base + GST + CGST/SGST split, inclusive or exclusive |
+| `invoice_totals()` | Mixed-GST invoice lines, CGST/SGST or IGST totals (arithmetic only, not tax advice) |
 | `emi_summary()` | Monthly EMI, total payment and total interest |
 | `google_maps_search_link()` / `google_maps_directions_link()` | "Find us" and "Get directions" links |
 | `slugify()` / `seo_check()` | Clean URL slugs and title/meta length checks |
@@ -156,7 +157,7 @@ helpers without accounts, tracking or paid APIs.
 Current evidence, stated plainly:
 
 - Public repository with CI, an offline demo, examples and documentation.
-- 81 Python unit tests passing locally; CI runs the test suite on
+- 84 Python unit tests passing locally; CI runs the test suite on
   Python 3.10-3.13.
 - A shared 37-case conformance contract for language ports.
 - No claim of large-scale adoption yet: real-user feedback and packaging
@@ -184,7 +185,7 @@ zero-dependency, offline, no-spam rules.
 - [ ] Message layer: English message templates, tone-checked
 - [ ] Neighbourhood benchmarks: opt-in, anonymous aggregate scores only (off by default)
 - [ ] Bring-your-own AI: optional local-LLM/own-key drafting, human-approved
-- [ ] Invoice line-item totals with mixed GST rates
+- [x] Invoice line-item totals with mixed GST rates (v0.8)
 - [ ] Full English documentation site
 - [ ] PyPI release once the API settles
 
